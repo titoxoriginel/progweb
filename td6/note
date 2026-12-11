@@ -1,0 +1,8 @@
+docker build -t web
+docker images
+
+# foutre node_modules et les fichiers de con dans le dockerignore pour rendre le build context plus léger
+
+
+
+docker run -d -p 8090:80 web

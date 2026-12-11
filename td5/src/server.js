@@ -3,7 +3,7 @@ import connectDB from "./config/db.js";
 import routes from './routes/index.js';
 
 //update
-  import swaggerJsDoc from 'swagger-jsdoc';
+import swaggerJsDoc from 'swagger-jsdoc';
 import { serve, setup } from 'swagger-ui-express';
 
 process.loadEnvFile();
@@ -19,9 +19,9 @@ app.use(express.json());
 
 app.use('/api', routes);
 
-  app.listen(port, host, () => {
-      console.log(`Server is running on http://${host}:${port}`)
-  });
+app.listen(port, host, () => {
+    console.log(`Server is running on http://${host}:${port}`)
+});
 
 
 //update

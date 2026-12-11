@@ -2,7 +2,7 @@ npm run start
 npm run dev
 docker build -t web : creer l'image du conteneur avec le nom web
 docker run web : execute le conteneur web
-docker run -d web : execute le conteneur web en arrière plan, ne mode démon
+docker run -d web : execute le conteneur web en arrière plan, en mode démon
 
 stop plus gentil que kill, il envoie un signal SIGTERM au conteneur pour lui demander de s'arrêter proprement
 docker stop idweb : stop le conteneur web à partir de son id
@@ -90,4 +90,22 @@ TP NOTE
 - ils vont check les logs de si ya des requetes chat et vont nous niquer 
 - et pas le droit à nos documents
 
+docker ps : liste les conteneurs en cours d'execution
+docker run -p 1234:80 web : rediriger le port 80 du conteneur vers le port 1234 de l'ordinateur hôte
 
+docker rmi web : supprime l'image web
+
+
+docker build -t web .
+docker run --name web-container -d -p 1234:80 web
+
+
+docker ps                       # voir les conteneurs en cours
+docker stop web-container       # arrêter le conteneur proprement
+docker start web-container      # redémarrer le conteneur arrêté
+docker images                   # lister les images
+docker rm web-container         # supprimer le conteneur arrêté
+docker rmi web                  # supprimer l’image (si elle n’est plus utilisée)
+
+
+docker run --name td7container -d -p 1234:80 web

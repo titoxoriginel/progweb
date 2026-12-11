@@ -61,7 +61,6 @@ app.get('/contacts/:id', async function (req, res) {
   if (!ObjectId.isValid(req.params.id)) {
     return res.status(400).send('Invalid contact id');
   }
-
   const contact = await db.collection('contacts').findOne({ _id: new ObjectId(req.params.id) });
   if (contact) {
     // res.json(contact);
